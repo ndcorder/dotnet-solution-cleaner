@@ -69,13 +69,15 @@ public class PackageAnalyzer
             }
         }
 
-        return versions.ToDictionary(
-            kvp => kvp.Key,
-            kvp => kvp.Value
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .OrderByDescending(v => ParseVersion(v))
-                .First(),
-            StringComparer.OrdinalIgnoreCase);
+        return versions
+            .Where(kvp => kvp.Value.Count > 0)
+            .ToDictionary(
+                kvp => kvp.Key,
+                kvp => kvp.Value
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderByDescending(v => ParseVersion(v))
+                    .First(),
+                StringComparer.OrdinalIgnoreCase);
     }
 
     private static Version ParseVersion(string version)

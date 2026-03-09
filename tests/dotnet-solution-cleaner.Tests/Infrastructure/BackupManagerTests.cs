@@ -86,6 +86,30 @@ public class BackupManagerTests
     }
 
     [Fact]
+    public void CreateBackup_PathTraversal_ThrowsException()
+    {
+        var fs = new InMemoryFileSystem();
+        fs.AddFile("/outside/evil.txt", "malicious");
+
+        var backup = new BackupManager(fs, "/solution");
+
+        Assert.Throws<InvalidOperationException>(() =>
+            backup.CreateBackup(["/outside/evil.txt"]));
+    }
+
+    [Fact]
+    public void Restore_PathTraversalInManifest_ThrowsException()
+    {
+        var fs = new InMemoryFileSystem();
+        fs.AddFile("/solution/.solution-cleaner-backup/test/manifest.txt", "../../etc/passwd");
+
+        var backup = new BackupManager(fs, "/solution");
+
+        Assert.Throws<InvalidOperationException>(() =>
+            backup.Restore("/solution/.solution-cleaner-backup/test"));
+    }
+
+    [Fact]
     public void CreateBackup_SkipsNonExistentFiles()
     {
         var fs = new InMemoryFileSystem();

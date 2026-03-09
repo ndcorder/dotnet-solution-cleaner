@@ -27,6 +27,10 @@ public class BackupManager
 
             var relativePath = Path.GetRelativePath(_solutionDir, filePath);
             relativePath = NormalizePath(relativePath);
+
+            if (relativePath.Contains(".."))
+                throw new InvalidOperationException($"Path escapes solution directory: {filePath}");
+
             var backupPath = $"{backupDir}/{relativePath}";
 
             var dir = _fs.GetDirectoryName(backupPath);
@@ -60,6 +64,9 @@ public class BackupManager
 
         foreach (var relativePath in files)
         {
+            if (relativePath.Contains(".."))
+                throw new InvalidOperationException($"Manifest contains path traversal: {relativePath}");
+
             var backupFilePath = $"{backupDir}/{relativePath}";
             var originalPath = NormalizePath(Path.Combine(_solutionDir, relativePath));
 

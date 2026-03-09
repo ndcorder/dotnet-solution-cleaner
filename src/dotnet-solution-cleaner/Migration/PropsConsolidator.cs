@@ -110,7 +110,7 @@ public class PropsConsolidator
         var doc = new XDocument(
             new XElement("Project",
                 new XElement("PropertyGroup",
-                    properties.OrderBy(kvp => kvp.Key)
+                    properties.OrderBy(kvp => kvp.Key, StringComparer.OrdinalIgnoreCase)
                         .Select(kvp => new XElement(kvp.Key, kvp.Value)))));
 
         return doc.ToString();
@@ -127,7 +127,7 @@ public class PropsConsolidator
             doc.Root?.AddFirst(propGroup);
         }
 
-        foreach (var (key, value) in properties.OrderBy(kvp => kvp.Key))
+        foreach (var (key, value) in properties.OrderBy(kvp => kvp.Key, StringComparer.OrdinalIgnoreCase))
         {
             var existing = propGroup.Element(key);
             if (existing != null)
