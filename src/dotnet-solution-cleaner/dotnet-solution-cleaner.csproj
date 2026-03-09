@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>DotnetSolutionCleaner</RootNamespace>
+    <AssemblyName>dotnet-solution-cleaner</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>dotnet-solution-cleaner</ToolCommandName>
+    <PackageId>dotnet-solution-cleaner</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Clean up NuGet sprawl, migrate to Central Package Management, and consolidate your .NET solution.</Description>
+    <Authors>dotnet-solution-cleaner contributors</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Spectre.Console" Version="0.54.0" />
+    <PackageReference Include="Spectre.Console.Cli" Version="0.53.1" />
+  </ItemGroup>
+
+</Project>
