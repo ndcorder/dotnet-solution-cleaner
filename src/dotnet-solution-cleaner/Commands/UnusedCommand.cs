@@ -7,7 +7,7 @@ namespace DotnetSolutionCleaner.Commands;
 
 public class UnusedCommand : Command<SolutionSettings>
 {
-    public override int Execute(CommandContext context, SolutionSettings settings, CancellationToken cancellationToken)
+    protected override int Execute(CommandContext context, SolutionSettings settings, CancellationToken cancellationToken)
     {
         var fs = new PhysicalFileSystem();
         var solutionPath = settings.GetSolutionPath();

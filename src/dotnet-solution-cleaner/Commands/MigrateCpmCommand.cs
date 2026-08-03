@@ -9,7 +9,7 @@ namespace DotnetSolutionCleaner.Commands;
 
 public class MigrateCpmCommand : Command<DryRunSettings>
 {
-    public override int Execute(CommandContext context, DryRunSettings settings, CancellationToken cancellationToken)
+    protected override int Execute(CommandContext context, DryRunSettings settings, CancellationToken cancellationToken)
     {
         var fs = new PhysicalFileSystem();
         var solutionPath = settings.GetSolutionPath();
